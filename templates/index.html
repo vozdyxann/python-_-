@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Сайт Python</h1>
+    <form method="post">
+        <label for="message">Как ты себя чувствуешь?</label><br>
+        <textarea name="message" id="message">{{user_text}}</textarea>
+        <button type="submit">Отправить</button>
+    </form>
+
+    {% if recommendation %}
+    <div class="result">
+        <h3>Рекомендация:</h3>
+        <p>{{recommendation}}</p>
+        <h3>Score</h3>
+        <p>{{score}}%</p>
+    </div>
+    {% endif %}
+</body>
+</html>
